@@ -1,0 +1,17 @@
+# Historical generated-key dataclass field and UUIDs in examples or test mocks.
+aab2c2e2e202237a05ffed6c1e66bb0d16f1aec1:pollyweb/keypair.py:generic-api-key:19
+394f72cbc2e7466be0564eba20b35e237a8ace8a:pollyweb/roles/consumer/CONSUMER.py:generic-api-key:203
+394f72cbc2e7466be0564eba20b35e237a8ace8a:pollyweb/roles/consumer/CONSUMER_TESTS.py:generic-api-key:136
+394f72cbc2e7466be0564eba20b35e237a8ace8a:pollyweb/roles/subscriber/SUBSCRIBER.py:generic-api-key:91
+394f72cbc2e7466be0564eba20b35e237a8ace8a:pollyweb/roles/issuer/ISSUER.py:generic-api-key:130
+394f72cbc2e7466be0564eba20b35e237a8ace8a:pollyweb/roles/publisher/PUBLISHER.py:generic-api-key:260
+4ea5f816c0b24b2f691b123f332ace1daa00869d:pollyweb/interfaces/QUERY.py:generic-api-key:88
+# Historical output of the removed demo key generator.
+a0957851e0b8bb2ba5f14475851cb1832a062f32:check.priv.pem:private-key:1
+a0957851e0b8bb2ba5f14475851cb1832a062f32:openssl.priv.pem:private-key:1
+a0957851e0b8bb2ba5f14475851cb1832a062f32:openssl_priv.pem:private-key:1
+a0957851e0b8bb2ba5f14475851cb1832a062f32:test-blog/priv.pem:private-key:1
+a0957851e0b8bb2ba5f14475851cb1832a062f32:test.priv.pem:private-key:1
+a0957851e0b8bb2ba5f14475851cb1832a062f32:test2.priv.pem:private-key:1
+90ade4232777c1752951f1e457147fb3afb83e31:test-blog/priv.key:private-key:1
+90ade4232777c1752951f1e457147fb3afb83e31:test1.priv:private-key:1

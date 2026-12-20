@@ -10,8 +10,6 @@ elif ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
   PYTHON_BIN="python"
 fi
 
-PYTHON_BINDIR="$(dirname "$PYTHON_BIN")"
-DETECT_SECRETS_HOOK="$PYTHON_BINDIR/detect-secrets-hook"
 SEMGREP_IMAGE="semgrep/semgrep:latest"
 SEMGREP_CONFIG="p/default"
 
@@ -56,16 +54,11 @@ if [ ! -f "$REPO_ROOT/.secrets.baseline" ]; then
   exit 1
 fi
 
-if [ ! -x "$DETECT_SECRETS_HOOK" ]; then
-  echo ""
-  echo "Security scan blocked: detect-secrets is not installed for $PYTHON_BIN."
-  echo "Install it with: $PYTHON_BIN -m pip install -e '.[dev]'"
-  exit 1
-fi
+require_python_module "detect_secrets.pre_commit_hook" "detect-secrets"
 
 if ! (
   cd "$REPO_ROOT" &&
-  "$DETECT_SECRETS_HOOK" --baseline .secrets.baseline $(git ls-files)
+  git ls-files -z | xargs -0 "$PYTHON_BIN" -m detect_secrets.pre_commit_hook --baseline .secrets.baseline
 ); then
   echo ""
   echo "Security scan blocked: detect-secrets found untracked secrets."

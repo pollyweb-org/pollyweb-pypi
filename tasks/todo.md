@@ -16,3 +16,15 @@ Review:
 - `./.venv/bin/python -m pytest -m "not live_dns"` passed with `211 passed, 7 deselected`.
 - `./tools/run-security-scans.sh` passed locally with `pip-audit`, `bandit`, and `detect-secrets`; Semgrep is skipped locally on Python 3.14 and remains enforced in GitHub Actions on Python 3.12.
 - `./tools/audit-llm-context.sh` reported `OK` for `AGENTS.md`, `docs/README.md`, `docs/llm-token-efficiency.md`, and `tasks/lessons.md`.
+
+## Restore the Python package release workflow
+
+- [x] Match the five failure notifications to their GitHub Actions logs.
+- [x] Reproduce the detect-secrets failure with the package installed on PATH, then invoke its module with the same interpreter used to install it.
+- [x] Install Semgrep before scanning, pin GitHub Actions to the revisions behind their existing tags, and keep Gitleaks scanning Git history with exact fingerprint exceptions for historical examples and demo fixtures.
+- [ ] Verify the push workflow and confirm the PyPI release.
+
+### Review
+
+- A clean checkout using PATH reproduced the hosted detect-secrets failure. The original implementation looked for `./detect-secrets-hook` even though the tool was installed.
+- The package test suite passed locally with 211 tests. The pinned Gitleaks image scanned 155 commits with no findings after the historical demo and example fingerprints were reviewed.
